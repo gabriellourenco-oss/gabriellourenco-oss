@@ -1,16 +1,20 @@
-## Hi there 👋
+### Olá, eu sou o Gabriel 👋
 
-<!--
-**gabriellourenco-oss/gabriellourenco-oss** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Desenvolvedor full-stack, focado em construir produtos web robustos e bem estruturados.
 
-Here are some ideas to get you started:
+**Stack principal**
+- Next.js (App Router) / React / TypeScript
+- Prisma / SQLite / PostgreSQL
+- Tailwind CSS
+- Zod, validação e segurança de formulários
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+**No momento**
+- 🩺 Desenvolvendo um site institucional com agendamento online para um consultório de Geriatria
+- 📚 Aprimorando práticas de arquitetura e organização de projetos Next.js
+- 🤝 Aberto a colaborações e novos projetos
+
+**Como entrar em contato**
+- E-mail: gabriel.lourenco@futurotec.com.br
+
+---
+<sub>Este README é atualizado periodicamente.</sub>
