@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -43,6 +43,38 @@
   --critico-bg: rgba(208,59,59,.10);
 
   --r-sm: 8px; --r: 12px; --r-lg: 18px; --r-xl: 24px;
+}
+/* Tema escuro em três estados: sem marcação no root (segue o sistema),
+   marcado como dark, e marcado como light (que vence o sistema escuro). */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --plane:      #0b0d10;
+    --surface:    #161a20;
+    --surface-2:  #1c2129;
+    --surface-3:  #232935;
+    --ink:        #ffffff;
+    --ink-2:      #c3c2b7;
+    --ink-3:      #8e939c;
+    --line:       #262c35;
+    --line-2:     #333a45;
+    --ring:       rgba(255,255,255,.10);
+    --shadow:     0 1px 2px rgba(0,0,0,.5), 0 8px 24px -12px rgba(0,0,0,.7);
+    --shadow-lg:  0 2px 4px rgba(0,0,0,.5), 0 24px 48px -24px rgba(0,0,0,.9);
+
+    --g-essenciais: #3987e5;
+    --g-estilo:     #d95926;
+    --g-seguranca:  #199e70;
+    --g-futuro:     #c98500;
+    --g-sobra:      #767c86;
+
+    --ok-text:  #4ec24e;
+    --atencao-text: #f0bb4a;
+    --critico-text: #ef7676;
+    --ok-bg:      rgba(12,163,12,.16);
+    --atencao-bg: rgba(250,178,25,.16);
+    --critico-bg: rgba(208,59,59,.18);
+  }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
@@ -1597,8 +1629,13 @@ el('btnNovoMes').addEventListener('click', () => {
   toast('Mês de ' + rotuloMes(k) + ' criado com o mesmo planejamento');
 });
 
+/* o tema pode estar implícito (seguindo o sistema) ou marcado no root */
+function estaEscuro(){
+  const t = document.documentElement.dataset.theme;
+  return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+}
 el('btnTema').addEventListener('click', () => {
-  const novo = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  const novo = estaEscuro() ? 'light' : 'dark';
   document.documentElement.dataset.theme = novo;
   try{ localStorage.setItem(CHAVE + '-tema', novo); }catch(e){}
 });
@@ -1634,11 +1671,10 @@ el('btnSimAplicar').addEventListener('click', () => {
   toast('Simulação aplicada ao orçamento');
 });
 
-/* tema salvo */
+/* tema salvo — sem preferência gravada, o CSS segue o sistema sozinho */
 try{
   const tema = localStorage.getItem(CHAVE + '-tema');
   if(tema) document.documentElement.dataset.theme = tema;
-  else if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
 }catch(e){}
 
 /* start */
