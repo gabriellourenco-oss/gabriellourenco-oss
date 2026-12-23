@@ -219,71 +219,45 @@
         "type": "SingleColumnLayout",
         "children": [
           {
-            "type": "RadioButtonsGroup",
+            "type": "If",
+            "condition": "${data.tipo} == 'Retorno'",
+            "then": [
+              {
+                "type": "TextHeading",
+                "text": "Qual é o motivo do seu retorno?"
+              }
+            ],
+            "else": [
+              {
+                "type": "If",
+                "condition": "${data.tipo} == 'Orçamento'",
+                "then": [
+                  {
+                    "type": "TextHeading",
+                    "text": "Qual é o motivo do seu orçamento?"
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "TextHeading",
+                    "text": "Qual é o motivo da sua consulta?"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "TextBody",
+            "text": "Escreva com as suas palavras. Assim agilizamos o seu atendimento."
+          },
+          {
+            "type": "TextArea",
             "name": "motivo",
-            "label": "Como podemos ajudar?",
-            "description": "Toque na opção que mais combina com você.",
+            "label": "Escreva aqui",
+            "label-variant": "large",
             "required": true,
-            "data-source": [
-              {
-                "id": "Manchas na pele",
-                "title": "🟤 Manchas na pele"
-              },
-              {
-                "id": "Acne",
-                "title": "🔴 Acne"
-              },
-              {
-                "id": "Avaliação de pinta",
-                "title": "🔎 Avaliação de pinta"
-              },
-              {
-                "id": "Coceira ou alergia",
-                "title": "🌿 Coceira ou alergia"
-              },
-              {
-                "id": "Queda de cabelo",
-                "title": "💇 Queda de cabelo"
-              },
-              {
-                "id": "Procedimento estético",
-                "title": "✨ Procedimento estético"
-              },
-              {
-                "id": "Outro motivo",
-                "title": "💬 Outro motivo"
-              }
-            ]
-          },
-          {
-            "type": "If",
-            "condition": "${form.motivo} == 'Outro motivo'",
-            "then": [
-              {
-                "type": "TextArea",
-                "name": "motivo_detalhes",
-                "label": "Qual é o motivo?",
-                "label-variant": "large",
-                "required": true,
-                "max-length": 300,
-                "helper-text": "Escreva com as suas palavras"
-              }
-            ]
-          },
-          {
-            "type": "If",
-            "condition": "${form.motivo} == 'Procedimento estético'",
-            "then": [
-              {
-                "type": "TextInput",
-                "name": "procedimento",
-                "label": "Qual procedimento?",
-                "label-variant": "large",
-                "input-type": "text",
-                "required": false,
-                "helper-text": "Se não souber o nome, pode deixar em branco"
-              }
-            ]
+            "max-length": 300,
+            "helper-text": "Ex.: manchas, acne, avaliação de pinta"
           },
           {
             "type": "Footer",
@@ -296,9 +270,7 @@
                 "nome": "${screen.DADOS.form.nome}",
                 "cpf": "${screen.DADOS.form.cpf}",
                 "data_nascimento": "`${screen.DADOS.form.dia} '/' ${screen.DADOS.form.mes} '/' ${screen.DADOS.form.ano}`",
-                "motivo": "${form.motivo}",
-                "motivo_detalhes": "${form.motivo_detalhes}",
-                "procedimento": "${form.procedimento}"
+                "motivo": "${form.motivo}"
               }
             }
           }
