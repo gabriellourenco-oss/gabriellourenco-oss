@@ -17,7 +17,7 @@
         "flow_cta": "Preencher dados",
         "flow_action": "navigate",
         "flow_action_payload": {
-          "screen": "NOME",
+          "screen": "INICIO",
           "data": {
             "tipo": "Consulta"
           }
