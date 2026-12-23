@@ -1,0 +1,28 @@
+{
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "5511999999999",
+  "type": "interactive",
+  "interactive": {
+    "type": "flow",
+    "body": {
+      "text": "Para agilizar seu atendimento, toque em *Preencher dados* e complete o formulário 👇"
+    },
+    "action": {
+      "name": "flow",
+      "parameters": {
+        "flow_message_version": "3",
+        "flow_id": "COLE_AQUI_O_ID_DO_FLOW",
+        "flow_token": "GERE_UM_CODIGO_UNICO_POR_ENVIO",
+        "flow_cta": "Preencher dados",
+        "flow_action": "navigate",
+        "flow_action_payload": {
+          "screen": "NOME",
+          "data": {
+            "tipo": "Consulta"
+          }
+        }
+      }
+    }
+  }
+}
